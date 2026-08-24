@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alessandra Rocha — Biomedicina Estética | Belo Horizonte</title>
+<meta name="description" content="Clínica da Drª Alessandra Rocha, biomédica esteta em Belo Horizonte. Peeling de 9 ácidos, toxina botulínica, fios de PDO, preenchimento e outros tratamentos faciais.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;0,9..144,700;1,9..144,450;1,9..144,600&family=Manrope:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* ---- Paleta: apenas branco e dourado (texto mantém a cor original) ---- */
+    --cream:#FFFFFF;
+    --cream-deep:#FBF2DC;
+    --gold:#B8924B;
+    --gold-deep:#8F6B2E;
+    --gold-pale:#F1E1B4;
+    --white:#FFFFFF;
+
+    /* ---- Cores de letra/texto, mantidas como antes ---- */
+    --ink:#241B15;
+    --heading:#38101A;
+
+    --line: rgba(184,146,75,0.35);
+    --line-dark: rgba(255,255,255,0.3);
+    --shadow: 0 24px 50px -30px rgba(143,107,46,0.4);
+    --ease: cubic-bezier(.22,.68,0,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Manrope',sans-serif;
+    font-weight:400;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    position:relative;
+  }
+  body::after{
+    content:"";
+    position:fixed; inset:0; z-index:200; pointer-events:none;
+    opacity:0.04; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection{background:var(--gold);color:var(--white);}
+
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:450;
+    letter-spacing:-0.01em;
+    color:var(--heading);
+  }
+  .hand{
+    font-family:'Caveat',cursive;
+    font-weight:600;
+    color:var(--gold-deep);
+    line-height:1.25;
+  }
+
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  section{position:relative;}
+  .wrap{max-width:1220px;margin:0 auto;padding:0 40px;}
+
+  .eyebrow{
+    font-family:'Manrope',sans-serif;
+    font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;
+    color:var(--gold-deep);display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--gold);display:inline-block;}
+  .eyebrow.on-dark{color:var(--white);}
+  .eyebrow.on-dark::before{background:var(--white);}
+
+  .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease), transform .7s var(--ease);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1;transform:none;transition:none;} html{scroll-behavior:auto;} }
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    font-family:'Manrope',sans-serif;font-weight:700;font-size:0.82rem;letter-spacing:0.02em;
+    padding:14px 26px;min-height:46px;border-radius:1px;cursor:pointer;border:1px solid transparent;
+    transition:transform .3s var(--ease), background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease);
+  }
+  .btn-primary{background:var(--gold);color:var(--white);}
+  .btn-primary:hover{background:var(--gold-deep); transform:translateY(-1px) rotate(-0.3deg);}
+  .btn-ghost{border-color:var(--gold); color:var(--heading);}
+  .btn-ghost:hover{background:var(--gold); color:var(--white);}
+  .btn-line{border-color:var(--line); color:var(--ink);}
+  .btn-line:hover{border-color:var(--gold); color:var(--gold-deep);}
+
+  /* ---------- Selo / assinatura recorrente ---------- */
+  .seal{
+    width:88px;height:88px;border-radius:50%;
+    border:1.5px dashed var(--gold);
+    display:flex;align-items:center;justify-content:center;
+    flex:none; position:relative;
+    transform:rotate(-8deg);
+    background:var(--white);
+  }
+  .seal::before{
+    content:"";position:absolute;inset:8px;border:1px solid var(--gold-deep);border-radius:50%;
+  }
+  .seal span{
+    font-family:'Fraunces',serif;font-style:italic;font-size:0.95rem;color:var(--heading);
+    text-align:center;line-height:1.1;
+  }
+  .seal small{display:block;font-family:'Manrope',sans-serif;font-style:normal;font-size:0.5rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-deep);margin-top:2px;}
+
+  .squiggle-link{position:relative;}
+  .squiggle-link svg{
+    position:absolute; left:0; bottom:-6px; width:100%; height:6px;
+    opacity:0; transform:translateY(2px); transition:opacity .3s var(--ease), transform .3s var(--ease);
+  }
+  .squiggle-link:hover svg{opacity:1; transform:translateY(0);}
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100; padding:22px 0;
+    transition:padding .35s var(--ease), background .35s var(--ease), box-shadow .35s var(--ease);
+  }
+  header.solid{
+    padding:14px 0; background:rgba(255,255,255,0.92);
+    backdrop-filter:blur(14px) saturate(140%); box-shadow:0 1px 0 var(--line);
+  }
+  .header-inner{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Fraunces',serif;font-size:1.24rem;font-style:italic;font-weight:450;color:var(--heading);}
+  .logo span{display:block;font-family:'Manrope',sans-serif;font-style:normal;font-size:0.55rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold-deep);font-weight:700;margin-top:2px;}
+  nav.links{display:flex;gap:32px;align-items:center;}
+  nav.links a{font-size:0.84rem;font-weight:600;color:var(--ink);}
+
+  .menu-toggle{display:none;width:40px;height:40px;border:1px solid var(--line);background:none;align-items:center;justify-content:center;position:relative;cursor:pointer;flex:none;}
+  .menu-toggle span{position:absolute;left:10px;right:10px;height:1px;background:var(--ink);transition:transform .3s var(--ease), opacity .3s var(--ease);}
+  .menu-toggle span:nth-child(1){top:14px;} .menu-toggle span:nth-child(2){top:20px;} .menu-toggle span:nth-child(3){top:26px;}
+  .menu-toggle.active span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+  .menu-toggle.active span:nth-child(2){opacity:0;}
+  .menu-toggle.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+  .mobile-menu{display:none;position:fixed;inset:0;background:var(--cream);z-index:99;padding:100px 32px 40px;flex-direction:column;gap:4px;opacity:0;transform:translateY(-8px);transition:opacity .3s var(--ease), transform .3s var(--ease);}
+  .mobile-menu.open{display:flex;opacity:1;transform:translateY(0);}
+  .mobile-menu a{font-family:'Fraunces',serif;font-size:1.5rem;padding:16px 0;border-bottom:1px solid var(--line);color:var(--heading);}
+  .mobile-menu .btn{margin-top:24px;align-self:flex-start;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding-top:158px;padding-bottom:90px;
+    background:radial-gradient(900px 420px at 88% -6%, rgba(184,146,75,0.16), transparent 60%), var(--cream);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:60px;align-items:start;}
+  .hero h1{
+    font-size:clamp(2.4rem, 4.2vw + 0.7rem, 3.8rem);
+    line-height:1.06;
+    margin:20px 0 0;
+    position:relative;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold-deep);position:relative;}
+  .hero-note{
+    display:inline-flex;align-items:flex-end;gap:8px;
+    font-size:1.35rem;transform:rotate(-2deg);margin:10px 0 26px 4px;
+  }
+  .hero-note svg{width:34px;height:20px;flex:none;margin-bottom:6px;}
+  .hero .lede{
+    font-size:1.05rem;max-width:460px;color:#4A3C33;margin-bottom:32px;
+  }
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px;}
+
+  .hero-aside{position:relative;}
+  .hero-frame{
+    position:relative; border:1px solid var(--line);
+    background:linear-gradient(160deg, var(--cream-deep), var(--gold-pale) 145%);
+    aspect-ratio:4/5; padding:30px;
+    display:flex; align-items:flex-end; justify-content:flex-start;
+    transform:rotate(1.1deg);
+  }
+  .hero-frame::before{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,0.7);}
+  .hero-frame .tape{
+    position:absolute; top:-14px; left:50%; transform:translateX(-50%) rotate(-3deg);
+    width:90px; height:26px; background:rgba(255,255,255,0.7);
+    border:1px solid var(--line);
+  }
+  .hero-frame .initials{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:450;font-size:4.6rem;
+    color:rgba(255,255,255,0.95); text-shadow:0 14px 30px rgba(143,107,46,0.35);
+  }
+  .hero-seal-wrap{position:absolute; bottom:-26px; right:-14px; z-index:5;}
+  .hero-seal-wrap .seal{background:var(--white); box-shadow:var(--shadow);}
+
+  /* ---------- Credentials strip ---------- */
+  .cred-strip{
+    border-top:1px solid var(--line);
+    display:grid;grid-template-columns:repeat(3,1fr); gap:0;
+  }
+  .cred-strip .cr{padding:22px 22px 0 0; border-right:1px solid var(--line);}
+  .cred-strip .cr:last-child{border-right:none;padding-right:0;}
+  .cred-strip .num{font-family:'Fraunces',serif;font-style:italic;font-size:1.5rem;color:var(--gold-deep);display:block;}
+  .cred-strip .lbl{font-size:0.78rem;color:#5c4d45;line-height:1.4;margin-top:4px;display:block;}
+
+  section.pad{padding:100px 0;}
+
+  /* ---------- Torn divider ---------- */
+  .torn{
+    height:34px; background:var(--cream);
+    clip-path:polygon(0% 100%,3% 30%,6% 90%,9% 20%,12% 70%,15% 10%,18% 60%,21% 15%,24% 80%,27% 25%,30% 65%,33% 5%,36% 55%,39% 30%,42% 85%,45% 15%,48% 60%,51% 10%,54% 70%,57% 20%,60% 90%,63% 35%,66% 75%,69% 10%,72% 55%,75% 25%,78% 65%,81% 15%,84% 80%,87% 20%,90% 60%,93% 10%,96% 70%,100% 100%);
+  }
+  .torn.to-gold{background:var(--gold-deep);}
+  .torn.to-cream-deep{background:var(--cream-deep);}
+  .torn.to-white{background:var(--white);}
+
+  /* ---------- Sobre ---------- */
+  .about{background:var(--white);}
+  .about-grid{display:grid;grid-template-columns:0.82fr 1.18fr;gap:70px;align-items:start;}
+  .about-frame{
+    position:relative; border:1px solid var(--line);
+    background:linear-gradient(160deg, var(--cream-deep), var(--gold-pale) 145%);
+    aspect-ratio:4/5; padding:26px; transform:rotate(-1.4deg);
+  }
+  .about-frame::before{content:"";position:absolute;inset:16px;border:1px solid rgba(255,255,255,0.7);}
+  .about-frame .initials{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:450;font-size:5.2rem;color:rgba(255,255,255,0.95);
+    position:absolute; bottom:26px; left:26px;
+  }
+  .about-copy{padding-top:10px;}
+  .about-copy .pull{
+    font-family:'Fraunces',serif;font-style:italic;font-size:1.7rem;color:var(--heading);
+    max-width:480px;line-height:1.3;margin:6px 0 26px;
+  }
+  .about-copy p{color:#4A3C33;font-size:1.01rem;margin-bottom:16px;max-width:540px;}
+  .about-sign{display:flex;align-items:center;gap:14px;margin-top:22px;}
+  .about-sign .hand{font-size:1.7rem;}
+  .about-sign span{font-size:0.76rem;color:#6b5c51;}
+  .tag-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+  .tag{font-size:0.74rem;font-weight:700;letter-spacing:0.02em;padding:8px 14px;border:1px solid var(--line);color:var(--heading);}
+
+  /* ---------- Tratamentos: índice editorial ---------- */
+  .treatments{background:var(--cream-deep);}
+  .tx-head{display:flex; justify-content:space-between; align-items:flex-end; gap:24px; margin-bottom:16px; flex-wrap:wrap;}
+  .tx-head h2{font-size:clamp(1.9rem,2.6vw,2.5rem);}
+  .tx-head .hand{font-size:1.3rem; transform:rotate(-1.5deg); max-width:220px;}
+  .tx-index{border-top:1px solid var(--line);}
+  .tx-row{
+    display:grid; grid-template-columns:60px 1fr auto; align-items:baseline; gap:18px;
+    padding:24px 2px; border-bottom:1px solid var(--line); cursor:default;
+    transition:padding-left .3s var(--ease), background .3s var(--ease);
+  }
+  .tx-row:hover{padding-left:14px; background:rgba(255,255,255,0.6);}
+  .tx-row .tx-num{font-family:'Fraunces',serif;font-style:italic;color:var(--gold);font-size:0.92rem;}
+  .tx-row .tx-name-wrap{display:flex; align-items:baseline; gap:14px; min-width:0;}
+  .tx-row .tx-name{font-size:1.25rem;font-weight:450;white-space:nowrap;color:var(--ink);}
+  .tx-row .tx-desc{
+    color:#5c4d45;font-size:0.9rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    border-bottom:1px dotted var(--line); padding-bottom:2px; flex:1;
+  }
+  .tx-row .tx-go{font-size:0.76rem;font-weight:700;color:var(--gold-deep); white-space:nowrap;}
+  @media (max-width:760px){
+    .tx-row{grid-template-columns:34px 1fr; row-gap:6px;}
+    .tx-row .tx-go{display:none;}
+    .tx-row .tx-name-wrap{flex-direction:column; align-items:flex-start; gap:4px;}
+    .tx-row .tx-desc{white-space:normal;border-bottom:none;}
+  }
+
+  /* ---------- Peeling (destaque) ---------- */
+  .feature{background:var(--gold-deep);color:var(--white);}
+  .feature-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:64px;align-items:center;}
+  .feature h2{color:var(--white);font-size:clamp(1.9rem,2.8vw,2.5rem);margin:16px 0 18px;}
+  .feature p{color:rgba(255,255,255,0.82);font-size:1rem;max-width:470px;margin-bottom:26px;}
+  .feature .layers-count{display:flex;gap:0;margin:30px 0 4px;flex-wrap:wrap;}
+  .feature .layer-step{flex:1;min-width:108px;padding-right:14px;border-left:1px solid rgba(255,255,255,0.28);padding-left:14px;margin-bottom:14px;}
+  .feature .layer-step:first-child{border-left:none;padding-left:0;}
+  .feature .layer-step b{font-family:'Fraunces',serif;font-style:italic;font-size:1.5rem;color:var(--white);display:block;}
+  .feature .layer-step span{font-size:0.76rem;color:rgba(255,255,255,0.72);}
+  .feature .btn-primary{background:var(--white);color:var(--gold-deep);}
+  .feature .btn-primary:hover{background:var(--cream-deep);}
+  .feature-visual{position:relative;}
+  .feature-visual .panel{
+    aspect-ratio:1/1;padding:20px;border:1px solid var(--line-dark);
+    background:radial-gradient(420px 300px at 25% 20%, rgba(255,255,255,0.16), transparent 65%), var(--gold-deep);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .feature-note{
+    position:absolute; top:-18px; right:6px; transform:rotate(4deg);
+    font-size:1.15rem; color:var(--white); text-align:right;
+  }
+
+  /* ---------- Profissionais / Hotmart ---------- */
+  .pro{background:var(--cream-deep);}
+  .pro-card{background:var(--white);border:1px solid var(--line);box-shadow:var(--shadow);display:grid;grid-template-columns:1.15fr 0.85fr;overflow:hidden;transform:rotate(-0.4deg);}
+  .pro-copy{padding:58px;}
+  .pro-copy h2{font-size:clamp(1.5rem,2.2vw,2rem);margin:14px 0 16px;}
+  .pro-copy p{color:#5c4d45;margin-bottom:24px;max-width:460px;}
+  .pro-list{margin-bottom:28px;}
+  .pro-list li{list-style:none;display:flex;gap:12px;align-items:flex-start;font-size:0.92rem;color:#4A3C33;padding:10px 0;border-top:1px solid var(--line);}
+  .pro-list li:first-child{border-top:none;}
+  .pro-list li::before{content:"";width:6px;height:6px;background:var(--gold);margin-top:8px;flex:none;border-radius:50%;}
+  .pro-visual{padding:44px;background:radial-gradient(420px 300px at 25% 20%, rgba(255,255,255,0.16), transparent 65%), var(--gold-deep);display:flex;align-items:center;justify-content:center;}
+  .doc-cover{width:210px;aspect-ratio:3/4;background:var(--white);border:1px solid var(--line);display:flex;flex-direction:column;transform:rotate(2deg);position:relative;}
+  .doc-cover::after{
+    content:""; position:absolute; top:-12px; left:-12px; width:44px;height:44px;
+    border-radius:50%; border:1.5px dashed var(--white);
+  }
+  .doc-cover .band{background:var(--gold);height:60px;display:flex;align-items:center;justify-content:center;}
+  .doc-cover .band span{font-family:'Fraunces',serif;font-style:italic;font-size:0.78rem;color:var(--white);letter-spacing:0.04em;}
+  .doc-cover .body{padding:20px 18px;flex:1;}
+  .doc-cover .body h4{font-family:'Fraunces',serif;font-weight:450;font-size:1.1rem;color:var(--heading);margin-bottom:14px;line-height:1.2;}
+  .doc-cover .line{height:1px;background:var(--cream-deep);margin-bottom:9px;}
+  .doc-cover .line:nth-child(3){width:70%;}
+
+  /* ---------- Contato ---------- */
+  .contact{background:var(--gold);color:var(--white);}
+  .contact-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:60px;align-items:center;}
+  .contact h2{color:var(--white);font-size:clamp(1.95rem,2.8vw,2.6rem);margin:16px 0 12px;}
+  .contact-note{margin-bottom:22px; font-size:1.3rem; color:var(--white); transform:rotate(-1.5deg); display:inline-block;}
+  .contact p.lede{color:rgba(255,255,255,0.85);max-width:420px;margin-bottom:32px;}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:14px;}
+  .contact .btn-primary{background:var(--white);color:var(--gold-deep);}
+  .contact .btn-primary:hover{background:var(--cream-deep);}
+  .contact .btn-ghost{border-color:rgba(255,255,255,0.6);color:var(--white);}
+  .contact .btn-ghost:hover{background:var(--white);color:var(--gold-deep);}
+
+  .index-card{
+    background:var(--white); color:var(--ink); padding:34px 30px;
+    transform:rotate(1.6deg); box-shadow:var(--shadow); position:relative;
+    border:1px solid var(--line);
+  }
+  .index-card::before{
+    content:""; position:absolute; top:-10px; left:26px; width:56px; height:20px;
+    background:rgba(255,255,255,0.85); border:1px solid var(--line); transform:rotate(-4deg);
+  }
+  .index-card .info-item{border-top:1px solid var(--line);padding:16px 0;}
+  .index-card .info-item:first-child{border-top:none;padding-top:4px;}
+  .index-card .lbl{font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-deep);font-weight:700;margin-bottom:5px;display:block;}
+  .index-card .val{font-family:'Fraunces',serif;font-size:1.12rem;font-style:italic;color:var(--heading);}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--gold-deep);color:rgba(255,255,255,0.7);padding:32px 0;}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;font-size:0.8rem;}
+  footer a{color:rgba(255,255,255,0.85);}
+  footer a:hover{color:var(--white);}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .wrap{padding:0 26px;}
+    .hero-grid, .about-grid, .feature-grid, .contact-grid{grid-template-columns:1fr;}
+    .hero-aside{order:-1; max-width:340px; margin:0 auto 8px;}
+    .pro-card{grid-template-columns:1fr; transform:none;}
+    .pro-visual{padding:44px 20px;}
+    nav.links{display:none;}
+    .menu-toggle{display:flex;}
+    .cred-strip{grid-template-columns:1fr;}
+    .cred-strip .cr{border-right:none;border-bottom:1px solid var(--line);padding:18px 0;}
+    .about-frame{transform:none; max-width:360px; margin:0 auto;}
+    .index-card{transform:none;}
+    .tx-head{flex-direction:column; align-items:flex-start;}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 20px;}
+    section.pad{padding:64px 0;}
+    .hero{padding-top:112px;padding-bottom:56px;}
+    .hero h1{font-size:2.15rem;}
+    .pro-copy{padding:34px 22px;}
+    .feature .layer-step{min-width:96px;}
+    .hero-actions .btn, .contact-actions .btn{width:100%;}
+    .hero-actions, .contact-actions{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="wrap header-inner">
+    <a href="#top" class="logo">Alessandra Rocha<span>Biomedicina · Estética Avançada</span></a>
+    <nav class="links">
+      <a href="#tratamentos" class="squiggle-link">Tratamentos<svg viewBox="0 0 60 6"><path d="M1 4 Q10 0 20 3 T40 3 T59 2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></a>
+      <a href="#sobre" class="squiggle-link">Sobre<svg viewBox="0 0 40 6"><path d="M1 4 Q10 0 20 3 T39 2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></a>
+      <a href="#peeling" class="squiggle-link">Peeling 9 Ácidos<svg viewBox="0 0 100 6"><path d="M1 4 Q15 0 30 3 T60 3 T99 2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></a>
+      <a href="#profissionais" class="squiggle-link">Para Profissionais<svg viewBox="0 0 110 6"><path d="M1 4 Q15 0 30 3 T60 3 T109 2" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></a>
+      <a href="#contato" class="btn btn-ghost">Agendar avaliação</a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu">
+    <a href="#tratamentos">Tratamentos</a>
+    <a href="#sobre">Sobre</a>
+    <a href="#peeling">Peeling 9 Ácidos</a>
+    <a href="#profissionais">Para Profissionais</a>
+    <a href="#contato" class="btn btn-primary">Agendar avaliação</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Belo Horizonte · CNEC 4365</p>
+        <h1>Tratar a pele com <em>calma</em> e técnica.</h1>
+        <p class="hero-note">
+          <svg viewBox="0 0 34 20" fill="none"><path d="M2 2 C10 14, 20 14, 30 4" stroke="#8F6B2E" stroke-width="1.6" fill="none"/><path d="M23 2 L30 4 L26 10" stroke="#8F6B2E" stroke-width="1.6" fill="none"/></svg>
+          <span class="hand">sem fórmula pronta</span>
+        </p>
+        <p class="lede">Sou a Alessandra, biomédica esteta. Atendo aqui em BH e trabalho sempre do mesmo jeito: antes de aplicar qualquer coisa, eu preciso entender a sua pele.</p>
+        <div class="hero-actions">
+          <a href="#contato" class="btn btn-primary">Agendar avaliação</a>
+          <a href="https://www.instagram.com/clinicaesteticaalessandrarocha" target="_blank" rel="noopener" class="btn btn-line">Ver Instagram ↗</a>
+        </div>
+        <div class="cred-strip">
+          <div class="cr">
+            <span class="num">9 ácidos</span>
+            <span class="lbl">Sou uma das ministrantes do protocolo de peeling aqui em BH</span>
+          </div>
+          <div class="cr">
+            <span class="num">Pós-grad.</span>
+            <span class="lbl">Bioestética e Cosmética</span>
+          </div>
+          <div class="cr">
+            <span class="num">16k+</span>
+            <span class="lbl">pessoas acompanhando o trabalho no Instagram</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-aside reveal">
+        <div class="hero-frame">
+          <div class="tape"></div>
+          <span class="initials">AR</span>
+        </div>
+        <div class="hero-seal-wrap">
+          <div class="seal"><span>CNEC<small>4365</small></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="torn to-white"></div>
+
+  <!-- SOBRE -->
+  <section class="about pad" id="sobre">
+    <div class="wrap about-grid">
+      <div class="reveal about-frame">
+        <span class="initials">AR</span>
+      </div>
+      <div class="reveal about-copy">
+        <p class="eyebrow">Quem faz o seu atendimento</p>
+        <p class="pull">"Não gosto de indicar procedimento sem antes examinar a pele com calma."</p>
+        <p>Sou biomédica, com especialização em estética avançada e pós-graduação em Bioestética e Cosmética. Aqui em Belo Horizonte também sou ministrante do protocolo de peeling de 9 ácidos — dou formação pra outras profissionais e, na clínica, aplico pessoalmente em cada paciente.</p>
+        <p>Por isso a primeira consulta é sempre uma avaliação de verdade, sem pressa pra já sair aplicando alguma coisa.</p>
+        <div class="about-sign">
+          <span class="hand">Alessandra Rocha</span>
+          <span>Biomédica · CNEC 4365</span>
+        </div>
+        <div class="tag-row">
+          <span class="tag">Biomedicina Estética</span>
+          <span class="tag">Bioestética & Cosmética</span>
+          <span class="tag">Peeling 9 Ácidos · Ministrante Oficial</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRATAMENTOS -->
+  <section class="treatments pad" id="tratamentos">
+    <div class="wrap">
+      <div class="tx-head reveal">
+        <div>
+          <p class="eyebrow">Tratamentos</p>
+          <h2>O que eu trabalho na clínica</h2>
+        </div>
+        <span class="hand">tudo começa numa avaliação →</span>
+      </div>
+
+      <div class="tx-index reveal">
+        <div class="tx-row">
+          <span class="tx-num">01</span>
+          <div class="tx-name-wrap"><span class="tx-name">Toxina Botulínica</span><span class="tx-desc">Doses ajustadas pra cada rosto, sem tirar o movimento natural</span></div>
+          <a href="#contato" class="tx-go">Quero saber mais →</a>
+        </div>
+        <div class="tx-row">
+          <span class="tx-num">02</span>
+          <div class="tx-name-wrap"><span class="tx-name">Fios de PDO</span><span class="tx-desc">Sustentação do rosto e estímulo de colágeno, efeito gradual</span></div>
+          <a href="#contato" class="tx-go">Quero saber mais →</a>
+        </div>
+        <div class="tx-row">
+          <span class="tx-num">03</span>
+          <div class="tx-name-wrap"><span class="tx-name">Preenchedores</span><span class="tx-desc">Volume com ácido hialurônico, respeitando o seu rosto</span></div>
+          <a href="#contato" class="tx-go">Quero saber mais →</a>
+        </div>
+        <div class="tx-row">
+          <span class="tx-num">04</span>
+          <div class="tx-name-wrap"><span class="tx-name">Lipo Enzimática</span><span class="tx-desc">Enzimas em pontos específicos, resultado gradual</span></div>
+          <a href="#contato" class="tx-go">Quero saber mais →</a>
+        </div>
+        <div class="tx-row">
+          <span class="tx-num">05</span>
+          <div class="tx-name-wrap"><span class="tx-name">Rejuvenescimento</span><span class="tx-desc">Textura, viço e firmeza ao longo do tempo</span></div>
+          <a href="#contato" class="tx-go">Quero saber mais →</a>
+        </div>
+        <div class="tx-row">
+          <span class="tx-num">06</span>
+          <div class="tx-name-wrap"><span class="tx-name">Jato de Plasma</span><span class="tx-desc">Sem corte, pra flacidez e manchas, recuperação tranquila</span></div>
+          <a href="#contato" class="tx-go">Quero saber mais →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PEELING -->
+  <section class="feature pad" id="peeling">
+    <div class="wrap feature-grid">
+      <div class="reveal">
+        <p class="eyebrow on-dark">Minha especialidade</p>
+        <h2>Peeling de 9 Ácidos</h2>
+        <p>É o procedimento mais procurado aqui na clínica — e o que eu ensino oficialmente pra outras profissionais em Belo Horizonte. Uma combinação de ácidos aplicada em camadas, ajustando a dose conforme a pele vai respondendo.</p>
+        <div class="layers-count">
+          <div class="layer-step"><b>01</b><span>Vejo sua pele de perto</span></div>
+          <div class="layer-step"><b>02</b><span>Monto a combinação de ácidos</span></div>
+          <div class="layer-step"><b>03</b><span>A pele renova</span></div>
+          <div class="layer-step"><b>04</b><span>Acompanho o pós</span></div>
+        </div>
+        <a href="#contato" class="btn btn-primary" style="margin-top:10px;">Quero avaliar minha pele</a>
+      </div>
+      <div class="reveal feature-visual">
+        <span class="feature-note hand">a mais procurada aqui ↴</span>
+        <div class="panel">
+          <svg viewBox="0 0 420 420" fill="none" style="width:78%;height:78%;">
+            <circle cx="210" cy="210" r="165" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1"/>
+            <path d="M210 70 A140 140 0 0 1 350 210" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2"/>
+            <path d="M210 110 A100 100 0 0 1 310 210" stroke="#F1E1B4" stroke-width="2"/>
+            <path d="M210 150 A60 60 0 0 1 270 210" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2"/>
+            <circle cx="210" cy="210" r="6" fill="#FFFFFF"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROFISSIONAIS -->
+  <section class="pro pad" id="profissionais">
+    <div class="wrap">
+      <div class="pro-card reveal">
+        <div class="pro-copy">
+          <p class="eyebrow">Pra quem trabalha com estética</p>
+          <h2>Deixe a papelada da sua clínica em dia</h2>
+          <p>Fiz esse material pensando em outras colegas de profissão: os documentos que a vigilância sanitária pede numa clínica de estética, prontos pra editar e usar.</p>
+          <ul class="pro-list">
+            <li>Documentos organizados do jeito que a vigilância pede</li>
+            <li>Modelos prontos, é só editar e imprimir</li>
+            <li>Feito por quem lida com isso na prática, no dia a dia</li>
+          </ul>
+          <a href="https://hotmart.com/pt-br/marketplace/produtos/hagsxd-documentos-para-a-pasta-sanitaria-de-clinica-de-estetica-znqeu/T89236947E" target="_blank" rel="noopener" class="btn btn-primary">Quero o kit de documentos ↗</a>
+        </div>
+        <div class="pro-visual">
+          <div class="doc-cover">
+            <div class="band"><span>DOCUMENTAÇÃO SANITÁRIA</span></div>
+            <div class="body">
+              <h4>Pasta Sanitária de Clínica de Estética</h4>
+              <div class="line"></div>
+              <div class="line"></div>
+              <div class="line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contact pad" id="contato">
+    <div class="wrap contact-grid">
+      <div class="reveal">
+        <p class="eyebrow on-dark">Agende sua avaliação</p>
+        <h2>Vamos conversar sobre a sua pele?</h2>
+        <span class="contact-note hand">te espero por aqui :)</span>
+        <p class="lede">O primeiro passo é uma mensagem. Me chama no Instagram que a equipe te retorna com os horários disponíveis.</p>
+        <div class="contact-actions">
+          <a href="https://www.instagram.com/clinicaesteticaalessandrarocha" target="_blank" rel="noopener" class="btn btn-primary">Chamar no Instagram ↗</a>
+          <a href="#profissionais" class="btn btn-ghost">Sou profissional da área</a>
+        </div>
+      </div>
+      <div class="reveal index-card">
+        <div class="info-item">
+          <span class="lbl">Localização</span>
+          <span class="val">Belo Horizonte, MG</span>
+        </div>
+        <div class="info-item">
+          <span class="lbl">Instagram</span>
+          <span class="val">@clinicaesteticaalessandrarocha</span>
+        </div>
+        <div class="info-item">
+          <span class="lbl">Registro</span>
+          <span class="val">CNEC 4365</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Alessandra Rocha — Biomedicina Estética. Todos os direitos reservados.</span>
+    <a href="https://www.instagram.com/clinicaesteticaalessandrarocha" target="_blank" rel="noopener">Instagram ↗</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const header = document.getElementById('site-header');
+  const onScroll = () => {
+    if (window.scrollY > 40) header.classList.add('solid');
+    else header.classList.remove('solid');
+  };
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function closeMenu(){
+    mobileMenu.classList.remove('open');
+    menuToggle.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded','false');
+    document.body.style.overflow = '';
+  }
+  function openMenu(){
+    mobileMenu.classList.add('open');
+    menuToggle.classList.add('active');
+    menuToggle.setAttribute('aria-expanded','true');
+    document.body.style.overflow = 'hidden';
+  }
+  menuToggle.addEventListener('click', () => {
+    mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  window.addEventListener('resize', () => { if (window.innerWidth > 980) closeMenu(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
